@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanças | CS50 Final Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">📊</span>
+            <span class="brand-text">Dashboard CS50</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/saude">Saúde</a></li>
+            <li><a href="/financas" class="active">Finanças</a></li>
+            <li><a href="/sobre">Sobre</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <header class="dashboard-header">
+            <div class="welcome">
+                <h1>💰 Gestão Financeira</h1>
+                <p>Controla as tuas receitas e despesas</p>
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="card-icon">💵</div>
+                <div class="card-content">
+                    <h3>Calculadora de Orçamento</h3>
+                    <form id="orcamento-form" class="health-form">
+                        <div class="form-group">
+                            <label>Receita Mensal (€)</label>
+                            <input type="number" id="receita" step="0.01" placeholder="Ex: 1500">
+                        </div>
+                        <div class="form-group">
+                            <label>Despesas Fixas (€)</label>
+                            <input type="number" id="despesas" step="0.01" placeholder="Ex: 800">
+                        </div>
+                        <button type="button" onclick="calcularOrcamento()">Calcular Saldo</button>
+                    </form>
+                    <div id="orcamento-resultado"></div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="card-icon">📈</div>
+                <div class="card-content">
+                    <h3>Regra 50/30/20</h3>
+                    <p>Método popular de orçamento:</p>
+                    <ul style="text-align: left; padding-left: 1.5rem; margin-top: 1rem;">
+                        <li><strong>50%</strong> - Necessidades (renda, comida, contas)</li>
+                        <li><strong>30%</strong> - Desejos (lazer, hobbies)</li>
+                        <li><strong>20%</strong> - Poupança e investimentos</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="card-icon">🎯</div>
+                <div class="card-content">
+                    <h3>Dicas de Poupança</h3>
+                    <ul style="text-align: left; padding-left: 1.5rem;">
+                        <li>Regista todas as despesas</li>
+                        <li>Define metas de poupança</li>
+                        <li>Evita compras por impulso</li>
+                        <li>Compara preços antes de comprar</li>
+                        <li>Cria um fundo de emergência</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="card-icon">📊</div>
+                <div class="card-content">
+                    <h3>Simulador 50/30/20</h3>
+                    <form class="health-form">
+                        <div class="form-group">
+                            <label>Rendimento Mensal (€)</label>
+                            <input type="number" id="rendimento" step="0.01" placeholder="Ex: 2000">
+                        </div>
+                        <button type="button" onclick="simular503020()">Simular</button>
+                    </form>
+                    <div id="simulador-resultado"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>CS50 Final Project - Dashboard Saúde & Finanças</p>
+        <p>Desenvolvido por <strong>Maria Sambé</strong> | Harvard CS50x 2025</p>
+    </footer>
+
+    <style>
+        .health-form {
+            margin: 1rem 0;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .health-form button {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .health-form button:hover {
+            transform: scale(1.02);
+        }
+        #orcamento-resultado, #simulador-resultado {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+    </style>
+
+    <script>
+        function calcularOrcamento() {
+            const receita = parseFloat(document.getElementById('receita').value);
+            const despesas = parseFloat(document.getElementById('despesas').value);
+            const resultado = document.getElementById('orcamento-resultado');
+            
+            if (receita && despesas) {
+                const saldo = receita - despesas;
+                const percentagem = ((despesas / receita) * 100).toFixed(1);
+                
+                if (saldo >= 0) {
+                    resultado.innerHTML = `Saldo: <strong>€${saldo.toFixed(2)}</strong><br>Gastas ${percentagem}% do teu rendimento`;
+                    resultado.style.background = "#d4edda";
+                } else {
+                    resultado.innerHTML = `Défice: <strong>€${Math.abs(saldo).toFixed(2)}</strong><br>⚠️ Atenção: estás a gastar mais do que ganhas!`;
+                    resultado.style.background = "#f8d7da";
+                }
+            } else {
+                resultado.innerHTML = "Por favor, preenche todos os campos.";
+                resultado.style.background = "#fff3cd";
+            }
+        }
+        
+        function simular503020() {
+            const rendimento = parseFloat(document.getElementById('rendimento').value);
+            const resultado = document.getElementById('simulador-resultado');
+            
+            if (rendimento) {
+                const necessidades = (rendimento * 0.5).toFixed(2);
+                const desejos = (rendimento * 0.3).toFixed(2);
+                const poupanca = (rendimento * 0.2).toFixed(2);
+                
+                resultado.innerHTML = `
+                    <strong>Distribuição sugerida:</strong><br>
+                    🏠 Necessidades: €${necessidades}<br>
+                    🎮 Desejos: €${desejos}<br>
+                    💰 Poupança: €${poupanca}
+                `;
+                resultado.style.background = "#e8f4fd";
+            } else {
+                resultado.innerHTML = "Insere o teu rendimento mensal.";
+                resultado.style.background = "#fff3cd";
+            }
+        }
+    </script>
+</body>
+</html>

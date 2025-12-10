@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre | CS50 Final Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navegação -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">📊</span>
+            <span class="brand-text">Dashboard CS50</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/saude">Saúde</a></li>
+            <li><a href="/financas">Finanças</a></li>
+            <li><a href="/sobre" class="active">Sobre</a></li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo -->
+    <main class="container">
+        <div class="about-card">
+            <h1>📚 Sobre o Projeto</h1>
+            
+            <section class="about-section">
+                <h2>🎯 O que é este projeto?</h2>
+                <p>
+                    Este é o meu <strong>Projeto Final do CS50x</strong> - Introduction to Computer Science, 
+                    o curso introdutório de ciência da computação da Universidade de Harvard.
+                </p>
+                <p>
+                    O <strong>Dashboard Saúde & Finanças</strong> é uma aplicação web que integra 
+                    indicadores de saúde pessoal (IMC, passos diários) com gestão financeira 
+                    (saldo, receitas, despesas) numa interface unificada e intuitiva.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>💡 Motivação</h2>
+                <p>
+                    A ideia surgiu da necessidade de ter uma visão consolidada do bem-estar pessoal.
+                    Muitas vezes usamos aplicações separadas para monitorizar saúde e finanças,
+                    mas ambos os aspetos estão interligados na nossa qualidade de vida.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>🛠️ Tecnologias Utilizadas</h2>
+                <ul class="tech-list">
+                    <li><strong>Python</strong> - Linguagem principal</li>
+                    <li><strong>Flask</strong> - Framework web</li>
+                    <li><strong>SQLite</strong> - Base de dados</li>
+                    <li><strong>HTML5 & CSS3</strong> - Interface</li>
+                    <li><strong>Jinja2</strong> - Templates</li>
+                </ul>
+            </section>
+
+            <section class="about-section">
+                <h2>📖 Conceitos CS50 Aplicados</h2>
+                <ul class="tech-list">
+                    <li>Programação em C (Problem Sets 1-5)</li>
+                    <li>Algoritmos e Estruturas de Dados</li>
+                    <li>Gestão de Memória</li>
+                    <li>Programação em Python</li>
+                    <li>Bases de Dados SQL</li>
+                    <li>Desenvolvimento Web com Flask</li>
+                    <li>HTML, CSS e JavaScript</li>
+                </ul>
+            </section>
+
+            <section class="about-section">
+                <h2>👩‍💻 Sobre a Autora</h2>
+                <p>
+                    <strong>Maria Sambé</strong><br>
+                    Estudante de CS50x - Harvard University<br>
+                    Apaixonada por tecnologia e desenvolvimento de software.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>🔗 Links</h2>
+                <p>
+                    <a href="https://github.com/MariaSambe" target="_blank">GitHub</a> |
+                    <a href="https://cs50.harvard.edu/x/" target="_blank">CS50x Harvard</a>
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>CS50 Final Project - Dashboard Saúde & Finanças</p>
+        <p>Desenvolvido por <strong>Maria Sambé</strong> | Harvard CS50x 2025</p>
+    </footer>
+
+    <style>
+        .about-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .about-card h1 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .about-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .about-section:last-child {
+            border-bottom: none;
+        }
+        
+        .about-section h2 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .about-section p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tech-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .tech-list li {
+            padding: 0.5rem 0;
+            color: #555;
+        }
+        
+        .about-section a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .about-section a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</body>
+</html>

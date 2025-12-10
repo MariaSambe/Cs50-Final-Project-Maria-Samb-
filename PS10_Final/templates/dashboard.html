@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Saúde & Finanças | CS50 Final Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navegação -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">📊</span>
+            <span class="brand-text">Dashboard CS50</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/dashboard" class="active">Dashboard</a></li>
+            <li><a href="/saude">Saúde</a></li>
+            <li><a href="/financas">Finanças</a></li>
+            <li><a href="/sobre">Sobre</a></li>
+        </ul>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="welcome">
+                <h1>Olá, {{ dados.nome }}! 👋</h1>
+                <p>Aqui está o resumo do teu dia</p>
+            </div>
+            <div class="date-display">
+                <span id="current-date"></span>
+            </div>
+        </header>
+
+        <!-- Cards de Estatísticas -->
+        <section class="stats-grid">
+            <!-- Card IMC -->
+            <div class="stat-card imc-card">
+                <div class="card-icon">⚖️</div>
+                <div class="card-content">
+                    <h3>IMC</h3>
+                    <div class="stat-value">{{ dados.imc }}</div>
+                    <span class="stat-badge {{ dados.imc_cor }}">{{ dados.imc_classe }}</span>
+                </div>
+                <div class="card-details">
+                    <small>Peso: {{ dados.peso }}kg | Altura: {{ dados.altura }}m</small>
+                </div>
+            </div>
+
+            <!-- Card Passos -->
+            <div class="stat-card passos-card">
+                <div class="card-icon">👟</div>
+                <div class="card-content">
+                    <h3>Passos Hoje</h3>
+                    <div class="stat-value">{{ dados.passos_hoje | int }}</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: {{ dados.passos_percentagem }}%"></div>
+                    </div>
+                    <small>{{ dados.passos_percentagem }}% da meta ({{ dados.meta_passos }})</small>
+                </div>
+            </div>
+
+            <!-- Card Saldo -->
+            <div class="stat-card saldo-card">
+                <div class="card-icon">💰</div>
+                <div class="card-content">
+                    <h3>Saldo Atual</h3>
+                    <div class="stat-value">€{{ "%.2f"|format(dados.saldo) }}</div>
+                    <div class="saldo-details">
+                        <span class="receita">+€{{ "%.2f"|format(dados.receitas) }}</span>
+                        <span class="despesa">-€{{ "%.2f"|format(dados.despesas) }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Resumo -->
+            <div class="stat-card resumo-card">
+                <div class="card-icon">📈</div>
+                <div class="card-content">
+                    <h3>Resumo Geral</h3>
+                    <ul class="resumo-list">
+                        <li>✅ Saúde: {{ dados.imc_classe }}</li>
+                        <li>🏃 Atividade: {{ dados.passos_percentagem }}%</li>
+                        <li>💵 Finanças: Positivo</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Últimas Transações -->
+        <section class="transactions-section">
+            <h2>📋 Últimas Transações</h2>
+            <div class="transactions-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Descrição</th>
+                            <th>Tipo</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for t in dados.ultimas_transacoes %}
+                        <tr>
+                            <td>{{ t.descricao }}</td>
+                            <td><span class="tipo-badge {{ t.tipo }}">{{ t.tipo | capitalize }}</span></td>
+                            <td class="{{ t.tipo }}">€{{ "%.2f"|format(t.valor|abs) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>CS50 Final Project - Dashboard Saúde & Finanças</p>
+        <p>Desenvolvido por <strong>Maria Sambé</strong> | Harvard CS50x 2025</p>
+    </footer>
+
+    <script>
+        // Mostrar data atual
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('pt-PT', options);
+    </script>
+</body>
+</html>
