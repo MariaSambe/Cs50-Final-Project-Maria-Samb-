@@ -1,0 +1,8 @@
+# Generated local data and Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dashboard.db
+dashboard.db-journal
+dashboard.db-wal
+dashboard.db-shm
