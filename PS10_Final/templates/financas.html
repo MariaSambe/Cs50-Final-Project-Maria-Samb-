@@ -22,6 +22,12 @@
     </nav>
 
     <main class="container">
+        <!-- AI assistance: flash messages and database-backed transaction form added. -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
         <header class="dashboard-header">
             <div class="welcome">
                 <h1>💰 Gestão Financeira</h1>
@@ -31,16 +37,54 @@
 
         <div class="stats-grid">
             <div class="stat-card">
+                <div class="card-icon">🧾</div>
+                <div class="card-content">
+                    <h3>Registar Transação</h3>
+                    <p>Saldo atual: <strong>€{{ "%.2f"|format(dados.saldo) }}</strong></p>
+                    <form method="post" action="{{ url_for('financas') }}" class="health-form">
+                        <div class="form-group">
+                            <label for="data-transacao">Data</label>
+                            <input type="date" id="data-transacao" name="data" max="{{ hoje }}" value="{{ hoje }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="descricao">Descrição</label>
+                            <input type="text" id="descricao" name="descricao" maxlength="120" placeholder="Ex: Supermercado" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="valor">Valor (€)</label>
+                            <input type="number" id="valor" name="valor" step="0.01" min="0.01" placeholder="Ex: 25.50" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tipo">Tipo</label>
+                            <select id="tipo" name="tipo" required>
+                                <option value="despesa">Despesa</option>
+                                <option value="receita">Receita</option>
+                            </select>
+                        </div>
+                        <button type="submit">Guardar transação</button>
+                    </form>
+                    <h4>Últimas transações</h4>
+                    <ul class="record-list">
+                        {% for t in dados.ultimas_transacoes %}
+                        <li><span>{{ t.data }} — {{ t.descricao }}</span><strong class="{{ t.tipo }}">{{ '+' if t.tipo == 'receita' else '-' }}€{{ "%.2f"|format(t.valor) }}</strong></li>
+                        {% else %}
+                        <li>Ainda não há transações.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stat-card">
                 <div class="card-icon">💵</div>
                 <div class="card-content">
                     <h3>Calculadora de Orçamento</h3>
                     <form id="orcamento-form" class="health-form">
                         <div class="form-group">
-                            <label>Receita Mensal (€)</label>
+                            <label for="receita">Receita Mensal (€)</label>
                             <input type="number" id="receita" step="0.01" placeholder="Ex: 1500">
                         </div>
                         <div class="form-group">
-                            <label>Despesas Fixas (€)</label>
+                            <label for="despesas">Despesas Fixas (€)</label>
                             <input type="number" id="despesas" step="0.01" placeholder="Ex: 800">
                         </div>
                         <button type="button" onclick="calcularOrcamento()">Calcular Saldo</button>
@@ -82,7 +126,7 @@
                     <h3>Simulador 50/30/20</h3>
                     <form class="health-form">
                         <div class="form-group">
-                            <label>Rendimento Mensal (€)</label>
+                            <label for="rendimento">Rendimento Mensal (€)</label>
                             <input type="number" id="rendimento" step="0.01" placeholder="Ex: 2000">
                         </div>
                         <button type="button" onclick="simular503020()">Simular</button>

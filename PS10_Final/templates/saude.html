@@ -22,6 +22,12 @@
     </nav>
 
     <main class="container">
+        <!-- AI assistance: flash messages and database-backed forms added. -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
         <header class="dashboard-header">
             <div class="welcome">
                 <h1>🏥 Indicadores de Saúde</h1>
@@ -33,35 +39,57 @@
             <div class="stat-card">
                 <div class="card-icon">⚖️</div>
                 <div class="card-content">
-                    <h3>Calculadora de IMC</h3>
-                    <form id="imc-form" class="health-form">
+                    <h3>Perfil e IMC</h3>
+                    <p>IMC atual: <strong>{{ imc }}</strong>
+                       <span class="stat-badge {{ imc_cor }}">{{ imc_classe }}</span></p>
+                    <form method="post" action="{{ url_for('saude') }}" class="health-form">
+                        <input type="hidden" name="action" value="perfil">
                         <div class="form-group">
-                            <label>Peso (kg)</label>
-                            <input type="number" id="peso" step="0.1" placeholder="Ex: 70">
+                            <label for="nome">Nome</label>
+                            <input type="text" id="nome" name="nome" maxlength="80" value="{{ perfil.nome }}" required>
                         </div>
                         <div class="form-group">
-                            <label>Altura (m)</label>
-                            <input type="number" id="altura" step="0.01" placeholder="Ex: 1.75">
+                            <label for="peso">Peso (kg)</label>
+                            <input type="number" id="peso" name="peso" step="0.1" min="20" max="500" value="{{ perfil.peso }}" required>
                         </div>
-                        <button type="button" onclick="calcularIMC()">Calcular IMC</button>
+                        <div class="form-group">
+                            <label for="altura">Altura (m)</label>
+                            <input type="number" id="altura" name="altura" step="0.01" min="0.5" max="2.5" value="{{ perfil.altura }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="meta_passos">Meta diária de passos</label>
+                            <input type="number" id="meta_passos" name="meta_passos" step="1" min="1000" max="100000" value="{{ perfil.meta_passos }}" required>
+                        </div>
+                        <button type="submit">Guardar perfil</button>
                     </form>
-                    <div id="imc-resultado"></div>
                 </div>
             </div>
 
             <div class="stat-card">
                 <div class="card-icon">👟</div>
                 <div class="card-content">
-                    <h3>Meta de Passos</h3>
-                    <p>Objetivo diário recomendado: <strong>10.000 passos</strong></p>
-                    <br>
-                    <h4>Benefícios:</h4>
-                    <ul style="text-align: left; padding-left: 1.5rem;">
-                        <li>Melhora a saúde cardiovascular</li>
-                        <li>Ajuda a controlar o peso</li>
-                        <li>Reduz o stress</li>
-                        <li>Aumenta a energia</li>
+                    <h3>Registar Passos</h3>
+                    <form method="post" action="{{ url_for('saude') }}" class="health-form">
+                        <input type="hidden" name="action" value="passos">
+                        <div class="form-group">
+                            <label for="data-passos">Data</label>
+                            <input type="date" id="data-passos" name="data" max="{{ hoje }}" value="{{ hoje }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="passos">Passos</label>
+                            <input type="number" id="passos" name="passos" step="1" min="0" max="200000" placeholder="Ex: 8500" required>
+                        </div>
+                        <button type="submit">Guardar passos</button>
+                    </form>
+                    <h4>Últimos registos</h4>
+                    <ul class="record-list">
+                        {% for registo in historico %}
+                        <li><span>{{ registo.data }}</span><strong>{{ registo.passos }}</strong></li>
+                        {% else %}
+                        <li>Ainda não há registos.</li>
+                        {% endfor %}
                     </ul>
+                    <p><strong>Benefícios:</strong> saúde cardiovascular, controlo do peso, menos stress e mais energia.</p>
                 </div>
             </div>
 
@@ -140,37 +168,5 @@
         }
     </style>
 
-    <script>
-        function calcularIMC() {
-            const peso = parseFloat(document.getElementById('peso').value);
-            const altura = parseFloat(document.getElementById('altura').value);
-            const resultado = document.getElementById('imc-resultado');
-            
-            if (peso && altura) {
-                const imc = (peso / (altura * altura)).toFixed(2);
-                let classe, cor;
-                
-                if (imc < 18.5) {
-                    classe = "Abaixo do peso";
-                    cor = "#fff3cd";
-                } else if (imc < 25) {
-                    classe = "Peso normal";
-                    cor = "#d4edda";
-                } else if (imc < 30) {
-                    classe = "Excesso de peso";
-                    cor = "#fff3cd";
-                } else {
-                    classe = "Obesidade";
-                    cor = "#f8d7da";
-                }
-                
-                resultado.innerHTML = `IMC: <strong>${imc}</strong><br>${classe}`;
-                resultado.style.background = cor;
-            } else {
-                resultado.innerHTML = "Por favor, preencha todos os campos.";
-                resultado.style.background = "#f8d7da";
-            }
-        }
-    </script>
 </body>
 </html>

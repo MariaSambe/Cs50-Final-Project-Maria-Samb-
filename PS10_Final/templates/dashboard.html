@@ -24,6 +24,15 @@
 
     <!-- Conteúdo Principal -->
     <main class="container">
+        <!-- AI assistance: flash messages and demo-data notice added. -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+        {% if dados.dados_demonstracao %}
+            <div class="demo-notice">Estás a ver dados iniciais de demonstração. Atualiza o perfil e regista os teus dados em Saúde e Finanças.</div>
+        {% endif %}
         <!-- Header -->
         <header class="dashboard-header">
             <div class="welcome">
@@ -84,7 +93,7 @@
                     <ul class="resumo-list">
                         <li>✅ Saúde: {{ dados.imc_classe }}</li>
                         <li>🏃 Atividade: {{ dados.passos_percentagem }}%</li>
-                        <li>💵 Finanças: Positivo</li>
+                        <li>💵 Finanças: {{ dados.financas_estado }}</li>
                     </ul>
                 </div>
             </div>
@@ -105,10 +114,13 @@
                     <tbody>
                         {% for t in dados.ultimas_transacoes %}
                         <tr>
+                            <td>{{ t.data }}</td>
                             <td>{{ t.descricao }}</td>
                             <td><span class="tipo-badge {{ t.tipo }}">{{ t.tipo | capitalize }}</span></td>
                             <td class="{{ t.tipo }}">€{{ "%.2f"|format(t.valor|abs) }}</td>
                         </tr>
+                        {% else %}
+                        <tr><td colspan="4">Ainda não há transações registadas.</td></tr>
                         {% endfor %}
                     </tbody>
                 </table>
